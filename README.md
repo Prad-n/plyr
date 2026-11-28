@@ -3,6 +3,16 @@
 > [!IMPORTANT]
 > Upstream Plyr is deprecated and receives security updates only; its authors now build [Video.js 10](https://videojs.org?utm_source=plyr). This fork (`prad-n/plyr`) keeps the 3.8.5 code as a legacy codebase for an AI-delivery proof of concept (see [docs/poc/PLAN.md](docs/poc/PLAN.md)).
 
+## About this proof of concept
+
+This fork tests whether an AI agent can deliver a real feature in a legacy codebase, with people approving each step. A PM wrote the intent, the agent turned it into a spec and built it, and every change went through a pull request that a person reviewed and merged into `uat`. The feature is video reactions (FEAT-001).
+
+- **Try it:** the [live demo](https://prad-n.github.io/plyr/demo/), built from the `uat` branch
+- **Intent (PM):** [docs/intent/FEAT-001-reactions.md](docs/intent/FEAT-001-reactions.md)
+- **Spec (agent):** [docs/specs/FEAT-001-reactions.md](docs/specs/FEAT-001-reactions.md)
+- **Plan and stages:** [docs/poc/PLAN.md](docs/poc/PLAN.md)
+- **Pull request:** [Prad-n/plyr#6](https://github.com/Prad-n/plyr/pull/6), the reactions feature merged into `uat`
+
 **Using the player?** The user documentation (setup, options, API, events, shortcuts, fullscreen, preview thumbnails and more) is in [docs/USAGE.md](docs/USAGE.md), and the controls markup is in [CONTROLS.md](CONTROLS.md). This README is the overview for developers and agents.
 
 ## Purpose

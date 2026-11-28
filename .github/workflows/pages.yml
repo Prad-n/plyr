@@ -1,0 +1,75 @@
+name: Pages demo
+
+# Publishes the demo page (demo/) with the player built from this branch (dist/) to GitHub Pages, so readers can try
+# the uat build at https://prad-n.github.io/plyr/demo/. master is left alone (see docs/poc/PLAN.md).
+#
+# One-time repository settings:
+# - Settings > Pages > Source: GitHub Actions
+# - Settings > Environments > github-pages > Deployment branches: allow uat
+
+on:
+  push:
+    branches:
+      - uat
+  workflow_dispatch:
+
+permissions: {}
+
+# One deploy at a time; don't cancel a deploy that's already running
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build player
+        run: pnpm build:player
+
+      # demo/index.html loads ../dist/, so both folders sit side by side in _site/
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -R demo dist _site/
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8" />
+              <title>Plyr demo</title>
+              <meta http-equiv="refresh" content="0; url=demo/" />
+              <link rel="canonical" href="demo/" />
+            </head>
+            <body>
+              <p><a href="demo/">Go to the Plyr demo</a></p>
+            </body>
+          </html>
+          EOF
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}demo/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
